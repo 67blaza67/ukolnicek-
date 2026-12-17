@@ -42,7 +42,8 @@ def pridej_ukol():
 
         if not ukol or not datum or not stav or not id_predmetu:
             db.close()
-            abort(400, "Chybí jedno z polí.")
+            abort(400, "Vyplňtě prosím všechna pole.")
+
         db.execute(
             "INSERT INTO ukoly (ukol, datum_odevzdani, splneno, id_predmetu) VALUES (?, ?, ?, ?)",
             (ukol, datum, stav, id_predmetu),
