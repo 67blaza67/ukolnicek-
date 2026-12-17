@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block obsah %}
+<h1>Ukoly</h1>
+<p>
+    <a href="{{ url_for('pridej_ukol') }}">Přidat nový úkol</a>
+    | <a href="{{ url_for('zebricek') }}">Zobrazit žebříček učitelů</a>
+</p>
+
+<table>
+    <tr>
+        <th>Název</th>
+        <th>Předmět</th>
+        <th>Stav</th>
+        <th>Datum odevzdání</th>
+    </tr>
+    {% for ukol in ukoly %}
+    <tr>
+        <td><a href="{{ url_for('ukol', ukol_id=ukol['id']) }}">{{ ukol['ukol'] }}</a></td>
+        <td>{{ ukol['nazev'] }}</td>
+        <td>{{ ukol['splneno'] }}</td>
+        <td>{{ ukol['datum_odevzdani'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p>Celkem úkolů: {{ ukoly| length }}</p>
+{% endblock %}

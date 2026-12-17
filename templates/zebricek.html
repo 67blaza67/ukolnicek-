@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block titulek %}Žebříček učitelů{% endblock %}
+
+{% block obsah %}
+<h1>Žebříček učitelů</h1>
+
+<table>
+    <tr>
+        <th>Pořadí</th>
+        <th>Učitel</th>
+        <th>Počet úkolů</th>
+    </tr>
+    {% for radek in zebricek %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ radek['ucitel'] }}</td>
+        <td>{{ radek['pocet'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% if not zebricek %}
+<p>Žádné úkoly nejsou k dispozici.</p>
+{% endif %}
+{% endblock %}

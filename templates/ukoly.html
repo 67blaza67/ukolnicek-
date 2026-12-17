@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titulek %}Přidat úkol{% endblock %}
+
+{% block obsah %}
+    <h1>Nový úkol</h1>
+    <div class="box">
+        <p>Zadejte:</p>
+        <form method="POST">
+            <input type="text" name="ukol" placeholder="Zadej znění úkolu" class="form-control" required>
+            <input type="date" name="datum" class="form-control" required>
+            <select name="stav" class="form-control" required>
+                <option value="nesplněno">nesplněno</option>
+                <option value="splněno">splněno</option>
+            </select>
+            <select name="id_predmetu" class="form-control" required>
+                <option value="">Vyberte předmět</option>
+                <option value="1">Matematika</option>
+                <option value="2">Český jazyk</option>
+                <option value="3">Informatika</option>
+                <option value="4"></option>Fyzika</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Potvrdit</button>
+        </form>
+    </div>
+    <p><a href="{{ url_for('index') }}">← zpět na seznam</a></p>
+{% endblock %}
