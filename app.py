@@ -11,7 +11,7 @@ from flask import Flask, abort, redirect, render_template, request, url_for
 
 app = Flask(__name__)
 DATABAZE = Path(__file__).parent / "databaze.db"
-
+import init_db
 
 def get_db():
     
